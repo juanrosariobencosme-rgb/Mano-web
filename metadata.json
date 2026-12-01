@@ -1,0 +1,6 @@
+{
+  "name": "Mano a Mano",
+  "description": "Plataforma digital que conecta directamente a productores agrícolas y comerciantes locales con compradores finales en República Dominicana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
