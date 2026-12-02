@@ -10,9 +10,9 @@ interface FaqItem {
 const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'que-es',
-    question: '¿Qué es Mano a Mano?',
+    question: '¿Qué es De Mano en Mano?',
     answer:
-      'Mano a Mano es una aplicación móvil diseñada para República Dominicana que conecta directamente a productores agrícolas y comerciantes locales con compradores finales, facilitando el acceso a productos frescos y precios justos sin intermediarios.',
+      'De Mano en Mano es una aplicación móvil diseñada para República Dominicana que conecta directamente a productores agrícolas y comerciantes locales con compradores finales, facilitando el acceso a productos frescos y precios justos sin intermediarios.',
   },
   {
     id: 'registro',
@@ -42,7 +42,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'gratuita',
     question: '¿La aplicación es gratuita?',
     answer:
-      'Sí, descargar y explorar Mano a Mano es completamente gratuito para los usuarios. Nuestro objetivo es facilitar la conexión directa entre el campo dominicano y los hogares.',
+      'Sí, descargar y explorar De Mano en Mano es completamente gratuito para los usuarios. Nuestro objetivo es facilitar la conexión directa entre el campo dominicano y los hogares.',
   },
   {
     id: 'pedido',
@@ -71,7 +71,7 @@ export function FaqSection() {
         <div className="text-left sm:text-center max-w-2xl sm:mx-auto">
           <p className="text-sm font-semibold text-[#2D6A4F]">Preguntas frecuentes</p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#1B4332]">
-            Resolvemos tus dudas sobre Mano a Mano.
+            Resolvemos tus dudas sobre De Mano en Mano.
           </h2>
           <p className="mt-3 text-base text-[#343A40]/85">
             Conoce cómo funciona la plataforma tanto para comprar productos frescos como para vender

@@ -115,7 +115,7 @@ export function HeroSection() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <ManoAManoMark className="w-6 h-6" inverted />
-                          <span className="text-xs font-bold tracking-tight">Mano a Mano</span>
+                          <span className="text-xs font-bold tracking-tight">De Mano en Mano</span>
                         </div>
                         <ShoppingBag className="w-4 h-4 text-[#D8F3DC]" aria-hidden="true" />
                       </div>

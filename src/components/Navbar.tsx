@@ -4,7 +4,7 @@ import { ManoAManoMark } from './BrandVisuals';
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
-  { label: '¿Qué es Mano a Mano?', href: '#que-es' },
+  { label: '¿Qué es De Mano en Mano?', href: '#que-es' },
   { label: 'Cómo funciona', href: '#como-funciona' },
   { label: 'Beneficios', href: '#beneficios' },
   { label: 'Preguntas frecuentes', href: '#preguntas' },
@@ -53,7 +53,7 @@ export function Navbar() {
           className="flex items-center gap-2.5 text-[#1B4332] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] rounded-lg"
         >
           <ManoAManoMark className="w-8 h-8 shrink-0" />
-          <span className="text-lg font-bold tracking-tight">Mano a Mano</span>
+          <span className="text-lg font-bold tracking-tight">De Mano en Mano</span>
         </a>
 
         {/* Zone 2: Navigation Links */}

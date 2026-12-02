@@ -179,7 +179,7 @@ function getConfiguredGeminiClient(): GoogleGenAI | null {
   return new GoogleGenAI({ apiKey });
 }
 
-export async function createApp() {
+export async function createApp({ serveFrontend = true }: { serveFrontend?: boolean } = {}) {
   const app = express();
   const rootDir = import.meta.dirname;
   const isProduction =
@@ -266,7 +266,7 @@ export async function createApp() {
     try {
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
-        contents: `Eres el asistente informativo de Mano a Mano, una plataforma agrícola de República Dominicana que conecta productores locales con compradores sin intermediarios. Responde en español de forma clara y breve.\n\nConsulta: ${prompt}`,
+        contents: `Eres el asistente informativo de De Mano en Mano, una plataforma agrícola de República Dominicana que conecta productores locales con compradores sin intermediarios. Responde en español de forma clara y breve.\n\nConsulta: ${prompt}`,
       });
       res.json({ ok: true, reply: response.text ?? '' });
     } catch (error) {
@@ -282,28 +282,30 @@ export async function createApp() {
     res.status(404).json({ ok: false, error: 'Ruta de API no encontrada.' });
   });
 
-  if (isProduction) {
-    const distDir = path.resolve(rootDir, 'dist');
-    const indexHtml = path.join(distDir, 'index.html');
+  if (serveFrontend) {
+    if (isProduction) {
+      const distDir = path.resolve(rootDir, 'dist');
+      const indexHtml = path.join(distDir, 'index.html');
 
-    if (fs.existsSync(distDir)) {
-      app.use(express.static(distDir));
-    }
-
-    app.get('*', (_req: Request, res: Response) => {
-      if (fs.existsSync(indexHtml)) {
-        res.sendFile(indexHtml);
-        return;
+      if (fs.existsSync(distDir)) {
+        app.use(express.static(distDir));
       }
-      res.status(500).send('Aplicación no compilada. Ejecuta npm run build.');
-    });
-  } else {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
+
+      app.get('*', (_req: Request, res: Response) => {
+        if (fs.existsSync(indexHtml)) {
+          res.sendFile(indexHtml);
+          return;
+        }
+        res.status(500).send('Aplicación no compilada. Ejecuta npm run build.');
+      });
+    } else {
+      const { createServer: createViteServer } = await import('vite');
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    }
   }
 
   return app;
@@ -314,7 +316,7 @@ async function startServer() {
   const app = await createApp();
 
   app.listen(port, '0.0.0.0', () => {
-    console.log(`Mano a Mano (Node.js ${process.version}) escuchando en http://localhost:${port}`);
+    console.log(`De Mano en Mano (Node.js ${process.version}) escuchando en http://localhost:${port}`);
   });
 }
 

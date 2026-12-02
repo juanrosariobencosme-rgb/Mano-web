@@ -42,7 +42,7 @@ export function DownloadSection() {
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-6">
             <p className="text-sm font-semibold text-[#D8F3DC] tracking-wide">
-              Aplicación móvil Mano a Mano
+              Aplicación móvil De Mano en Mano
             </p>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-tight tracking-tight text-white">
@@ -50,7 +50,7 @@ export function DownloadSection() {
             </h2>
 
             <p className="text-base sm:text-lg leading-relaxed text-[#D8F3DC]/90 max-w-2xl">
-              Descarga Mano a Mano y comienza a descubrir una nueva forma de comprar y vender
+              Descarga De Mano en Mano y comienza a descubrir una nueva forma de comprar y vender
               productos locales.
             </p>
 

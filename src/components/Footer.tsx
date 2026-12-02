@@ -32,7 +32,7 @@ export function Footer() {
               className="inline-flex items-center gap-2.5 text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8F3DC] rounded-lg"
             >
               <ManoAManoMark className="w-9 h-9" inverted />
-              <span className="text-xl font-bold tracking-tight">Mano a Mano</span>
+              <span className="text-xl font-bold tracking-tight">De Mano en Mano</span>
             </a>
 
             <p className="text-sm leading-relaxed text-[#D8F3DC]/90 max-w-sm">
@@ -52,7 +52,7 @@ export function Footer() {
               </li>
               <li>
                 <a href="#que-es" className="hover:text-white transition-colors">
-                  ¿Qué es Mano a Mano?
+                  ¿Qué es De Mano en Mano?
                 </a>
               </li>
               <li>
@@ -129,7 +129,7 @@ export function Footer() {
 
         {/* Bottom Copyright & Closing Phrase */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#D8F3DC]/80">
-          <p>© 2026 Mano a Mano. Todos los derechos reservados.</p>
+          <p>© 2026 De Mano en Mano. Todos los derechos reservados.</p>
           <p className="font-medium text-[#FAF8F5]">
             Apoyando a quienes producen, conectando a quienes consumen.
           </p>
@@ -149,7 +149,7 @@ export function Footer() {
           <div className="w-full max-w-lg rounded-2xl bg-[#FAF8F5] text-[#343A40] p-6 sm:p-7 shadow-xl border border-[#1B4332]/15">
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#1B4332]/12">
               <h3 id="social-modal-title" className="text-xl font-bold text-[#1B4332]">
-                Perfil de Mano a Mano en {openSocial}
+                Perfil de De Mano en Mano en {openSocial}
               </h3>
               <button
                 type="button"
@@ -216,7 +216,7 @@ export function Footer() {
               {openDoc === 'privacidad' ? (
                 <>
                   <p>
-                    En <strong>Mano a Mano</strong> respetamos la privacidad de los productores,
+                    En <strong>De Mano en Mano</strong> respetamos la privacidad de los productores,
                     comerciantes y compradores que interactúan con nuestra plataforma informativa y
                     próxima aplicación móvil.
                   </p>
@@ -230,7 +230,7 @@ export function Footer() {
                 <>
                   <p>
                     Este sitio web tiene carácter informativo y de presentación oficial de la
-                    aplicación móvil <strong>Mano a Mano</strong> en República Dominicana.
+                    aplicación móvil <strong>De Mano en Mano</strong> en República Dominicana.
                   </p>
                   <p>
                     Las pantallas mostradas representan la experiencia prevista dentro de la

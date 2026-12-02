@@ -110,7 +110,7 @@ export function ContactSection() {
           </h2>
           <p className="mt-3 text-base text-[#343A40]/85">
             Si eres productor agrícola, comerciante local o comprador interesado en conocer más
-            sobre Mano a Mano, envíanos tu mensaje.
+            sobre De Mano en Mano, envíanos tu mensaje.
           </p>
         </div>
 
@@ -287,7 +287,7 @@ export function ContactSection() {
               <div>
                 <h3 className="text-base font-bold text-[#1B4332]">Correo de contacto</h3>
                 <p className="mt-1 text-sm text-[#343A40]/85 leading-relaxed">
-                  Espacio reservado para la dirección de correo oficial de Mano a Mano (disponible
+                  Espacio reservado para la dirección de correo oficial de De Mano en Mano (disponible
                   próximamente junto al lanzamiento).
                 </p>
               </div>

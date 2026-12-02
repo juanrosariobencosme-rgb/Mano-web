@@ -13,7 +13,7 @@ const STEPS = [
   {
     number: '01.',
     title: 'Descarga la aplicación',
-    description: 'Instala Mano a Mano en tu dispositivo móvil.',
+    description: 'Instala De Mano en Mano en tu dispositivo móvil.',
     screenLabel: 'Instalación rápida',
   },
   {
@@ -95,7 +95,7 @@ export function HowItWorksSection() {
                             <Download className="w-4 h-4" aria-hidden="true" />
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-[#1B4332]">Mano a Mano</p>
+                            <p className="text-xs font-bold text-[#1B4332]">De Mano en Mano</p>
                             <p className="text-[11px] text-[#343A40]/75">Android · iPhone</p>
                           </div>
                         </div>

@@ -8,12 +8,12 @@ export function WhatIsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold text-[#2D6A4F]">¿Qué es Mano a Mano?</p>
+          <p className="text-sm font-semibold text-[#2D6A4F]">¿Qué es De Mano en Mano?</p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#1B4332]">
             Conectamos el campo con tu hogar.
           </h2>
           <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#343A40]/90">
-            Mano a Mano es una plataforma digital creada para facilitar la comercialización de
+            De Mano en Mano es una plataforma digital creada para facilitar la comercialización de
             productos agrícolas y locales, permitiendo que los productores vendan directamente a los
             consumidores sin depender de intermediarios.
           </p>
