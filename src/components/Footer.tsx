@@ -3,20 +3,23 @@ import { X } from 'lucide-react';
 import { ManoAManoMark } from './BrandVisuals';
 
 type LegalDoc = 'privacidad' | 'terminos' | null;
+type SocialNetwork = 'Instagram' | 'Facebook' | 'TikTok';
 
 export function Footer() {
   const [openDoc, setOpenDoc] = useState<LegalDoc>(null);
+  const [openSocial, setOpenSocial] = useState<SocialNetwork | null>(null);
 
   useEffect(() => {
-    if (!openDoc) return;
+    if (!openDoc && !openSocial) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpenDoc(null);
+        setOpenSocial(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [openDoc]);
+  }, [openDoc, openSocial]);
 
   return (
     <footer className="bg-[#1B4332] text-[#FAF8F5] pt-16 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
@@ -91,11 +94,17 @@ export function Footer() {
           <div className="md:col-span-2 space-y-3">
             <h3 className="text-sm font-bold text-white">Comunidad y legal</h3>
             <ul className="space-y-2.5 text-sm text-[#D8F3DC]/85">
-              <li>
-                <a href="#contacto" className="hover:text-white transition-colors">
-                  Redes sociales (Próximamente)
-                </a>
-              </li>
+              {(['Instagram', 'Facebook', 'TikTok'] as const).map((network) => (
+                <li key={network}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenSocial(network)}
+                    className="hover:text-white transition-colors text-left"
+                  >
+                    {network}
+                  </button>
+                </li>
+              ))}
               <li>
                 <button
                   type="button"
@@ -126,6 +135,56 @@ export function Footer() {
           </p>
         </div>
       </div>
+
+      {openSocial && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="social-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpenSocial(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+        >
+          <div className="w-full max-w-lg rounded-2xl bg-[#FAF8F5] text-[#343A40] p-6 sm:p-7 shadow-xl border border-[#1B4332]/15">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#1B4332]/12">
+              <h3 id="social-modal-title" className="text-xl font-bold text-[#1B4332]">
+                Perfil de Mano a Mano en {openSocial}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setOpenSocial(null)}
+                aria-label="Cerrar ventana"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#1B4332] hover:bg-[#D8F3DC]/60 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#343A40]/90">
+              <p>
+                <strong>Perfil oficial:</strong> pendiente de confirmar.
+              </p>
+              <p>
+                <strong>Seguidores:</strong> dato pendiente de confirmar.
+              </p>
+              <p>
+                Aún no se han compartido los enlaces ni las estadísticas oficiales de esta cuenta.
+              </p>
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setOpenSocial(null)}
+                className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#1B4332] hover:bg-[#2D6A4F] text-white text-sm font-semibold transition-colors"
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Accessible Legal Modal */}
       {openDoc && (

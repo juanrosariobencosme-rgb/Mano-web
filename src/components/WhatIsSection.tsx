@@ -82,9 +82,17 @@ export function WhatIsSection() {
                 Impulsamos una forma más directa, transparente y accesible de comercializar
                 productos.
               </p>
+              <div className="mt-5 rounded-xl overflow-hidden aspect-[4/3] border border-[#1B4332]/10">
+                <SafeImage
+                  src="/src/assets/images/fresh_produce_harvest_1795740854452.jpg"
+                  alt="Variedad de frutas, vegetales y víveres frescos para el comercio local"
+                  className="w-full h-full object-cover"
+                  fallbackTitle="Cosecha para el comercio local"
+                />
+              </div>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-[#1B4332]/15 space-y-2.5">
+            <div className="mt-5 pt-5 border-t border-[#1B4332]/15 space-y-2.5">
               <p className="text-xs font-semibold text-[#1B4332]">
                 Principios del intercambio directo
               </p>
