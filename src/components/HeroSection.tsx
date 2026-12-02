@@ -2,8 +2,11 @@ import React from 'react';
 import { ArrowDownRight, Download, MapPin, Search, ShoppingBag, Sprout } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BotanicalContour, ManoAManoMark, SafeImage } from './BrandVisuals';
+import { APK_DOWNLOAD_PATH, useApkAvailability } from '../useApkAvailability';
 
 export function HeroSection() {
+  const { apkAvailable } = useApkAvailability();
+
   return (
     <section
       id="inicio"
@@ -36,7 +39,8 @@ export function HeroSection() {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
               <a
-                href="#descargar"
+                href={apkAvailable ? APK_DOWNLOAD_PATH : '#descargar'}
+                download={apkAvailable ? 'de-mano-en-mano.apk' : undefined}
                 className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[48px] rounded-xl bg-[#1B4332] hover:bg-[#2D6A4F] text-white font-semibold text-sm sm:text-base transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1B4332]"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />

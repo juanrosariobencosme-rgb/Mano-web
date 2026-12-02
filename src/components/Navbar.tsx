@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { ManoAManoMark } from './BrandVisuals';
+import { APK_DOWNLOAD_PATH, useApkAvailability } from '../useApkAvailability';
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
@@ -14,6 +15,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { apkAvailable } = useApkAvailability();
 
   useEffect(() => {
     const onScroll = () => {
@@ -75,7 +77,8 @@ export function Navbar() {
         {/* Zone 3: Single Primary Action + Mobile Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#descargar"
+            href={apkAvailable ? APK_DOWNLOAD_PATH : '#descargar'}
+            download={apkAvailable ? 'de-mano-en-mano.apk' : undefined}
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#1B4332] hover:bg-[#2D6A4F] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1B4332]"
           >
             <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -113,7 +116,8 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="#descargar"
+              href={apkAvailable ? APK_DOWNLOAD_PATH : '#descargar'}
+              download={apkAvailable ? 'de-mano-en-mano.apk' : undefined}
               onClick={handleNavClick}
               className="mt-3 min-h-[44px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1B4332] text-white text-base font-semibold hover:bg-[#2D6A4F] transition-colors"
             >

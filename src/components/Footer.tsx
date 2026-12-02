@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { ManoAManoMark } from './BrandVisuals';
+import { APK_DOWNLOAD_PATH, useApkAvailability } from '../useApkAvailability';
 
 type LegalDoc = 'privacidad' | 'terminos' | null;
 type SocialNetwork = 'Instagram' | 'Facebook' | 'TikTok';
@@ -8,6 +9,7 @@ type SocialNetwork = 'Instagram' | 'Facebook' | 'TikTok';
 export function Footer() {
   const [openDoc, setOpenDoc] = useState<LegalDoc>(null);
   const [openSocial, setOpenSocial] = useState<SocialNetwork | null>(null);
+  const { apkAvailable } = useApkAvailability();
 
   useEffect(() => {
     if (!openDoc && !openSocial) return;
@@ -73,7 +75,11 @@ export function Footer() {
             <h3 className="text-sm font-bold text-white">Plataforma</h3>
             <ul className="space-y-2.5 text-sm text-[#D8F3DC]/85">
               <li>
-                <a href="#descargar" className="hover:text-white transition-colors">
+                <a
+                  href={apkAvailable ? APK_DOWNLOAD_PATH : '#descargar'}
+                  download={apkAvailable ? 'de-mano-en-mano.apk' : undefined}
+                  className="hover:text-white transition-colors"
+                >
                   Descargar aplicación
                 </a>
               </li>

@@ -1,39 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { BellRing, Globe2, QrCode, Smartphone } from 'lucide-react';
+import React, { useState } from 'react';
+import { BellRing, Download, Globe2, QrCode, Smartphone } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import { AppStoreIcon, GooglePlayIcon } from './BrandVisuals';
-
-const APK_PATH = '/downloads/de-mano-en-mano.apk';
+import { AppStoreIcon } from './BrandVisuals';
+import { APK_DOWNLOAD_PATH, useApkAvailability } from '../useApkAvailability';
 
 export function DownloadSection() {
   const [selectedStore, setSelectedStore] = useState<'iphone' | null>(null);
-  const [apkAvailable, setApkAvailable] = useState(false);
-  const [apkCheckFailed, setApkCheckFailed] = useState(false);
-
-  useEffect(() => {
-    let isActive = true;
-
-    fetch(APK_PATH, { method: 'HEAD', cache: 'no-store' })
-      .then((response) => {
-        const contentType = response.headers.get('content-type')?.toLowerCase() ?? '';
-        if (isActive) {
-          setApkAvailable(response.ok && !contentType.includes('text/html'));
-        }
-      })
-      .catch((error: unknown) => {
-        console.error('No se pudo comprobar si el APK está disponible:', error);
-        if (isActive) {
-          setApkCheckFailed(true);
-        }
-      });
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
+  const { apkAvailable, apkCheckFailed } = useApkAvailability();
 
   const qrTarget =
-    typeof window === 'undefined' ? APK_PATH : new URL(APK_PATH, window.location.origin).href;
+    typeof window === 'undefined'
+      ? APK_DOWNLOAD_PATH
+      : new URL(APK_DOWNLOAD_PATH, window.location.origin).href;
 
   return (
     <section id="descargar" className="bg-[#1B4332] text-white py-20 sm:py-24">
@@ -58,17 +36,18 @@ export function DownloadSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               {apkAvailable ? (
                 <a
-                  href={APK_PATH}
+                  href={APK_DOWNLOAD_PATH}
                   download="de-mano-en-mano.apk"
+                  aria-label="Descargar el APK de De Mano en Mano para Android"
                   className="flex items-center gap-3.5 px-5 py-3.5 min-h-[56px] rounded-xl bg-white text-[#1B4332] hover:bg-[#FAF8F5] transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8F3DC]"
                 >
-                  <GooglePlayIcon className="w-7 h-7 shrink-0" />
+                  <Download className="w-7 h-7 shrink-0" aria-hidden="true" />
                   <div>
                     <span className="block text-[11px] font-semibold text-[#2D6A4F]">
                       APK disponible
                     </span>
                     <span className="block text-sm font-bold text-[#1B4332]">
-                      Descargar para Android
+                      Descargar APK para Android
                     </span>
                   </div>
                 </a>
@@ -77,13 +56,13 @@ export function DownloadSection() {
                   aria-disabled="true"
                   className="flex items-center gap-3.5 px-5 py-3.5 min-h-[56px] rounded-xl bg-white/80 text-[#1B4332]/65 border border-[#1B4332]/10 text-left"
                 >
-                  <GooglePlayIcon className="w-7 h-7 shrink-0" />
+                  <Download className="w-7 h-7 shrink-0" aria-hidden="true" />
                   <div>
                     <span className="block text-[11px] font-semibold text-[#2D6A4F]">
                       APK pendiente
                     </span>
                     <span className="block text-sm font-bold text-[#1B4332]">
-                      Descargar para Android
+                      Descargar APK para Android
                     </span>
                   </div>
                 </div>
@@ -162,7 +141,7 @@ export function DownloadSection() {
               <div className="mt-4 p-3 rounded-2xl bg-white border border-[#1B4332]/12">
                 {apkAvailable ? (
                   <a
-                    href={APK_PATH}
+                    href={APK_DOWNLOAD_PATH}
                     download="de-mano-en-mano.apk"
                     aria-label="Escanear o abrir el enlace para descargar el APK de Android"
                     className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]"
