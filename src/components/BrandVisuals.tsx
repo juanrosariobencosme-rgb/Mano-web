@@ -8,38 +8,27 @@ export function ManoAManoMark({
   className?: string;
   inverted?: boolean;
 }) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+  const image = (
+    <img
+      src="/src/assets/images/de-mano-en-mano-mark.png"
+      alt=""
+      className="h-full w-full object-contain"
       aria-hidden="true"
-    >
-      <rect
-        width="40"
-        height="40"
-        rx="10"
-        fill={inverted ? '#FAF8F5' : '#1B4332'}
-      />
-      {/* Leaf sprout */}
-      <path
-        d="M20 9C20 9 14 11.5 14 17C14 19.8 16.5 22 20 22C23.5 22 26 19.8 26 17C26 11.5 20 9 20 9Z"
-        fill={inverted ? '#2D6A4F' : '#D8F3DC'}
-      />
-      <path
-        d="M20 12V22"
-        stroke={inverted ? '#FAF8F5' : '#1B4332'}
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      {/* Interlocking hands / cradle */}
-      <path
-        d="M10.5 23.5C12.8 21.8 15.8 22.4 18.2 24.4L20 26L21.8 24.4C24.2 22.4 27.2 21.8 29.5 23.5C30.8 24.5 31 26.3 29.8 27.5L23.2 31.6C21.2 32.8 18.8 32.8 16.8 31.6L10.2 27.5C9 26.3 9.2 24.5 10.5 23.5Z"
-        fill="#E07A5F"
-      />
-    </svg>
+    />
   );
+
+  if (inverted) {
+    return (
+      <span
+        className={`inline-flex items-center justify-center overflow-hidden rounded-xl bg-[#FAF8F5] p-0.5 ${className}`}
+        aria-hidden="true"
+      >
+        {image}
+      </span>
+    );
+  }
+
+  return <span className={className} aria-hidden="true">{image}</span>;
 }
 
 interface SafeImageProps {
