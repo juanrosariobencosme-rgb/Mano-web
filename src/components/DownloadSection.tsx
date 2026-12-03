@@ -84,19 +84,14 @@ export function DownloadSection() {
                 </div>
               </button>
 
-              <button
-                type="button"
-                disabled
-                aria-describedby="web-platform-status"
-                className="sm:col-span-2 flex items-center justify-center gap-2.5 px-5 py-3.5 min-h-[48px] rounded-xl bg-[#2D6A4F]/60 text-white/80 border border-white/15 cursor-not-allowed text-sm font-semibold"
+              <a
+                href="https://agroconexion.netlify.app/mercado"
+                className="sm:col-span-2 flex items-center justify-center gap-2.5 px-5 py-3.5 min-h-[48px] rounded-xl bg-[#2D6A4F] text-white border border-white/20 hover:bg-[#2D6A4F]/85 transition-colors text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8F3DC]"
               >
                 <Globe2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Usar plataforma web</span>
-              </button>
+              </a>
             </div>
-            <p id="web-platform-status" className="text-xs text-[#D8F3DC]/80">
-              El enlace de la plataforma web se activará cuando esté disponible.
-            </p>
 
             {/* Honest feedback message when a store button is clicked */}
             {selectedStore === 'iphone' && (
